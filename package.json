@@ -1,0 +1,22 @@
+{
+  "name": "authify",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -n DB,BE,VALIDATOR,FE,STUDIO -c blue,green,red,magenta,yellow \"pnpm db\" \"pnpm be\" \"pnpm validator\" \"pnpm fe\" \"pnpm studio\"",
+    "db": "docker start my-postgres || true",
+    "be": "pnpm --filter backend start:dev",
+    "validator": "pnpm --filter hacknroll-validator start:dev",
+    "fe": "pnpm --filter frontend dev",
+    "studio": "pnpm --filter backend prisma:studio"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.28.2",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "wait-on": "^9.0.4"
+  }
+}

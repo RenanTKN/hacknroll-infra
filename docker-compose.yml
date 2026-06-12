@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hacknroll
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  validator:
+    build:
+      context: .
+      dockerfile: hacknroll-validator/Dockerfile
+    environment:
+      PORT: 3005
+    depends_on:
+      - postgres
+    expose:
+      - "3005"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_PORT: 3000
+      VALIDATOR_URL: http://validator:3005
+    depends_on:
+      - postgres
+      - validator
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
